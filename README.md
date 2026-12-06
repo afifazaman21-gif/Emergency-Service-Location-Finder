@@ -2,7 +2,7 @@
 
 ## 📌 Project Overview
 
-Emergency Service Location Finder is a Data Structures and Algorithms (DSA) based project designed to help users locate nearby emergency facilities such as hospitals, police stations, fire stations, and ambulance services.
+Emergency Service Location Finder is a Data Structures and Algorithms (DSA) based project designed to help users locate nearby  emergency facilities such as hospitals, police stations, fire stations, and ambulance services.
 
 The project focuses on efficiently storing, managing, searching, and retrieving emergency service information using fundamental data structures and algorithms.
 

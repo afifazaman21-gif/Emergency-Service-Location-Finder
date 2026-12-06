@@ -73,8 +73,7 @@ public:
     EmergencyRequest() { id = 0; callerName = ""; type = ""; location = ""; node = 0; }
 
     void display() const {
-        cout << "Request #" << id << " | Caller: " << callerName
-             << " | Needs: " << type << " | Location: " << location << endl;
+        cout << "Request #" << id << " | Caller: " << callerName << " | Needs: " << type << " | Location: " << location << endl;
     }
 };
 
