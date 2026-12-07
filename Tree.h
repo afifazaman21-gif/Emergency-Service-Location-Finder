@@ -25,4 +25,22 @@ private:
         return node;                                                 // equal names ignored
     }
 
+    void inorderHelper(TreeNode* node) const {       // Left, Root, Right  -> A to Z
+        if (node == NULL) return;
+        inorderHelper(node->left);
+        node->data.display(false);
+        inorderHelper(node->right);
+    }
+    void preorderHelper(TreeNode* node) const {      // Root, Left, Right
+        if (node == NULL) return;
+        node->data.display(false);
+        preorderHelper(node->left);
+        preorderHelper(node->right);
+    }
+    void postorderHelper(TreeNode* node) const {     // Left, Right, Root
+        if (node == NULL) return;
+        postorderHelper(node->left);
+        postorderHelper(node->right);
+        node->data.display(false);
+    }
 };
