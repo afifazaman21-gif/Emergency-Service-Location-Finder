@@ -43,4 +43,34 @@ private:
         postorderHelper(node->right);
         node->data.display(false);
     }
+    int heightHelper(TreeNode* node) const {
+        if (node == NULL) return 0;
+        int l = heightHelper(node->left);
+        int r = heightHelper(node->right);
+        return 1 + (l > r ? l : r);
+    }
+
+    TreeNode* findMin(TreeNode* node) const {
+        while (node->left != NULL) node = node->left;
+        return node;
+    }
+
+    TreeNode* deleteHelper(TreeNode* node, const string& key, bool& deleted) {
+        if (node == NULL) return NULL;
+        string cur = toLower(node->data.name);
+        if (key < cur) node->left = deleteHelper(node->left, key, deleted);
+        else if (key > cur) node->right = deleteHelper(node->right, key, deleted);
+        else {
+            deleted = true;
+            if (node->left == NULL) { TreeNode* r = node->right; delete node; return r; }
+            if (node->right == NULL) { TreeNode* l = node->left; delete node; return l; }
+            // two children: copy the smallest node of the right side, then delete that one
+            TreeNode* m = findMin(node->right);
+            node->data = m->data;
+            bool dummy = false;
+            node->right = deleteHelper(node->right, toLower(m->data.name), dummy);
+        }
+        return node;
+    }
+
 };
