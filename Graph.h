@@ -28,4 +28,39 @@ private:
         for (EdgeNode* e = adj[node]; e != NULL; e = e->next)
             if (!visited[e->to]) dfsHelper(e->to, visited);
     }
+
+public:
+    CityGraph() {
+        numNodes = 0;
+        for (int i = 0; i < MAX_NODES; i++) adj[i] = NULL;
+    }
+    ~CityGraph() { clear(); }
+
+    void clear() {
+        for (int i = 0; i < MAX_NODES; i++) {
+            while (adj[i] != NULL) { EdgeNode* t = adj[i]; adj[i] = t->next; delete t; }
+        }
+        numNodes = 0;
+    }
+
+    int addLocation(const string& name, double x, double y) {
+        if (numNodes >= MAX_NODES) return -1;
+        names[numNodes] = name; px[numNodes] = x; py[numNodes] = y;
+        return numNodes++;
+    }
+
+    // roads work both ways (undirected graph)
+    void addRoad(int u, int v, double km) {
+        EdgeNode* a = new EdgeNode(v, km); a->next = adj[u]; adj[u] = a;
+        EdgeNode* b = new EdgeNode(u, km); b->next = adj[v]; adj[v] = b;
+    }
+
+    int getNumNodes() const { return numNodes; }
+    string getName(int i) const { return names[i]; }
+    double getX(int i) const { return px[i]; }
+    double getY(int i) const { return py[i]; }
+
+    void printLocations() const {
+        for (int i = 0; i < numNodes; i++) cout << "  " << i << ". " << names[i] << endl;
+    }
 };
