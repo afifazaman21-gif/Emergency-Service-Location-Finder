@@ -1,13 +1,10 @@
 
-// LinkedLists.h  
 // Concepts: Singly, Doubly and Circular Linked Lists, Nodes, Classes
 
 #ifndef LINKEDLISTS_H
 #define LINKEDLISTS_H
 
 #include "Facility.h"
-
-// ===================== 1) SINGLY LINKED LIST =====================
 // Use in project: the citizen's "Saved Emergency Contacts"
 class SNode {
 public:
@@ -75,7 +72,7 @@ public:
     }
 };
 
-// ===================== 2) DOUBLY LINKED LIST =====================
+
 // Use in project: browse search results with Next / Previous
 class DNode {
 public:
@@ -142,7 +139,7 @@ public:
     }
 };
 
-// ===================== 3) CIRCULAR LINKED LIST =====================
+
 // Use in project: round-robin dispatch of ambulances (fair rotation)
 class CNode {
 public:
