@@ -1,8 +1,8 @@
-//#ifndef TREE_H
+#ifndef TREE_H
 #define TREE_H
 
 #include "Facility.h"
-
+//Concepts:Binary Search Tree, Nodes, Recursion (insert, search,inorder/preorder/postorder traversal, delete, height)
 class TreeNode {
 public:
     Facility data;
@@ -23,6 +23,14 @@ private:
         if (a < b) node->left = insertHelper(node->left, f);
         else if (a > b) node->right = insertHelper(node->right, f);
         return node;                                                 // equal names ignored
+    }
+
+    TreeNode* searchHelper(TreeNode* node, const string& key) const {
+        if (node == NULL) return NULL;
+        string cur = toLower(node->data.name);
+        if (key == cur) return node;
+        if (key < cur) return searchHelper(node->left, key);
+        return searchHelper(node->right, key);
     }
 
     void inorderHelper(TreeNode* node) const {       // Left, Root, Right  -> A to Z
