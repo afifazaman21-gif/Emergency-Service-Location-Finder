@@ -63,4 +63,40 @@ public:
     void printLocations() const {
         for (int i = 0; i < numNodes; i++) cout << "  " << i << ". " << names[i] << endl;
     }
+
+    
+    void displayMap() const {
+        for (int i = 0; i < numNodes; i++) {
+            cout << names[i] << " -> ";
+            for (EdgeNode* e = adj[i]; e != NULL; e = e->next)
+                cout << names[e->to] << " (" << e->weight << " km)  ";
+            cout << endl;
+        }
+    }
+
+    // Breadth-first search: visits nearest landmarks (fewest roads) first
+    void bfs(int start) const {
+        bool visited[MAX_NODES];
+        int queue[MAX_NODES];                    // simple ARRAY queue
+        int front = 0, rear = 0;
+        for (int i = 0; i < MAX_NODES; i++) visited[i] = false;
+        visited[start] = true;
+        queue[rear++] = start;
+        while (front < rear) {
+            int cur = queue[front++];            // dequeue
+            cout << names[cur] << "  ";
+            for (EdgeNode* e = adj[cur]; e != NULL; e = e->next) {
+                if (!visited[e->to]) { visited[e->to] = true; queue[rear++] = e->to; }  // enqueue
+            }
+        }
+        cout << endl;
+    }
+
+    // Depth-first search (recursive): goes as deep as possible first
+    void dfs(int start) const {
+        bool visited[MAX_NODES];
+        for (int i = 0; i < MAX_NODES; i++) visited[i] = false;
+        dfsHelper(start, visited);
+        cout << endl;
+    }
 };
