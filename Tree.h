@@ -73,4 +73,38 @@ private:
         return node;
     }
 
+    void destroy(TreeNode* node) {
+        if (node == NULL) return;
+        destroy(node->left);
+        destroy(node->right);
+        delete node;
+    }
+
+public:
+    FacilityBST() { root = NULL; count = 0; }
+    ~FacilityBST() { destroy(root); }
+
+    void insert(const Facility& f) { root = insertHelper(root, f); }
+
+    Facility* search(const string& name) {
+        TreeNode* n = searchHelper(root, toLower(name));
+        return (n == NULL) ? NULL : &(n->data);
+    }
+
+    bool remove(const string& name) {
+        bool deleted = false;
+        root = deleteHelper(root, toLower(name), deleted);
+        if (deleted) count--;
+        return deleted;
+    }
+
+    void inorder() const   { Facility::printHeader(false); inorderHelper(root); }
+    void preorder() const  { Facility::printHeader(false); preorderHelper(root); }
+    void postorder() const { Facility::printHeader(false); postorderHelper(root); }
+    int height() const { return heightHelper(root); }
+    int getCount() const { return count; }
+
+    void clear() { destroy(root); root = NULL; count = 0; }
 };
+
+#endif
