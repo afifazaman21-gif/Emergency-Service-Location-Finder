@@ -1,4 +1,4 @@
-//#ifndef GRAPH_H
+#ifndef GRAPH_H
 #define GRAPH_H
 
 #include "Facility.h"
@@ -99,4 +99,33 @@ public:
         dfsHelper(start, visited);
         cout << endl;
     }
+    
+    // Dijkstra: shortest road distance from 'src' to every landmark
+    void shortestPaths(int src, double dist[], int parent[]) const {
+        bool done[MAX_NODES];
+        for (int i = 0; i < numNodes; i++) { dist[i] = INF_DIST; parent[i] = -1; done[i] = false; }
+        dist[src] = 0;
+        for (int round = 0; round < numNodes; round++) {
+            int u = -1;
+            for (int i = 0; i < numNodes; i++)                 // pick closest unfinished node
+                if (!done[i] && (u == -1 || dist[i] < dist[u])) u = i;
+            if (u == -1 || dist[u] >= INF_DIST) break;
+            done[u] = true;
+            for (EdgeNode* e = adj[u]; e != NULL; e = e->next) {
+                if (dist[u] + e->weight < dist[e->to]) {
+                    dist[e->to] = dist[u] + e->weight;
+                    parent[e->to] = u;
+                }
+            }
+        }
+    }
+
+    //recurisve : prints the path from the source to destination using the parent array
+    void printPath(const int parent[], int dest) const {
+        if (parent[dest] == -1) { cout << names[dest]; return; }   // base case: the source
+        printPath(parent, parent[dest]);
+        cout << " -> " << names[dest];
+    }
 };
+
+#endif
