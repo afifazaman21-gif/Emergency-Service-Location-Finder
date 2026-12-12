@@ -62,6 +62,29 @@ private:
             if (data[i].id > maxId) maxId = data[i].id;
         return maxId + 1;
     }
+    
+    // distance from the user
+    void calculateDistances(double userX, double userY) {
+        for (int i = 0; i < count; i++)
+            data[i].distance = calcDistance(userX, userY, data[i].x, data[i].y);
+    }
+
+    // SORTING 
+    // bubble sort by distance   
+    void bubbleSortByDistance() {
+        comparisons = 0;
+        for (int i = 0; i < count - 1; i++) {
+            bool swapped = false;
+            for (int j = 0; j < count - i - 1; j++) {
+                comparisons++;
+                if (data[j].distance > data[j + 1].distance) {
+                    Facility t = data[j]; data[j] = data[j + 1]; data[j + 1] = t;
+                    swapped = true;
+                }
+            }
+            if (!swapped) break;   // already sorted, stop early
+        }
+    }
 // SEARCHING
 // Linear search by id 
     int linearSearchById(int id) {
