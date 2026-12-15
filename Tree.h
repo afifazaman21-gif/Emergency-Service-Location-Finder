@@ -1,8 +1,8 @@
-//#ifndef TREE_H
+#ifndef TREE_H
 #define TREE_H
 
 #include "Facility.h"
-
+//Concepts:Binary Search Tree, Nodes, Recursion (insert, search,inorder/preorder/postorder traversal, delete, height)
 class TreeNode {
 public:
     Facility data;
@@ -23,6 +23,14 @@ private:
         if (a < b) node->left = insertHelper(node->left, f);
         else if (a > b) node->right = insertHelper(node->right, f);
         return node;                                                 // equal names ignored
+    }
+
+    TreeNode* searchHelper(TreeNode* node, const string& key) const {
+        if (node == NULL) return NULL;
+        string cur = toLower(node->data.name);
+        if (key == cur) return node;
+        if (key < cur) return searchHelper(node->left, key);
+        return searchHelper(node->right, key);
     }
 
     void inorderHelper(TreeNode* node) const {       // Left, Root, Right  -> A to Z
@@ -73,4 +81,38 @@ private:
         return node;
     }
 
+    void destroy(TreeNode* node) {
+        if (node == NULL) return;
+        destroy(node->left);
+        destroy(node->right);
+        delete node;
+    }
+
+public:
+    FacilityBST() { root = NULL; count = 0; }
+    ~FacilityBST() { destroy(root); }
+
+    void insert(const Facility& f) { root = insertHelper(root, f); }
+
+    Facility* search(const string& name) {
+        TreeNode* n = searchHelper(root, toLower(name));
+        return (n == NULL) ? NULL : &(n->data);
+    }
+
+    bool remove(const string& name) {
+        bool deleted = false;
+        root = deleteHelper(root, toLower(name), deleted);
+        if (deleted) count--;
+        return deleted;
+    }
+
+    void inorder() const   { Facility::printHeader(false); inorderHelper(root); }
+    void preorder() const  { Facility::printHeader(false); preorderHelper(root); }
+    void postorder() const { Facility::printHeader(false); postorderHelper(root); }
+    int height() const { return heightHelper(root); }
+    int getCount() const { return count; }
+
+    void clear() { destroy(root); root = NULL; count = 0; }
 };
+
+#endif

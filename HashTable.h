@@ -65,7 +65,6 @@ public:
         delete cur;
         return true;
     }
-
     // Shows how many items are in every bucket (good for the viva!)
     void displayStats() const {
         cout << "Bucket | Items | Names\n";

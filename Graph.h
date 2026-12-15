@@ -1,4 +1,4 @@
-//#ifndef GRAPH_H
+#ifndef GRAPH_H
 #define GRAPH_H
 
 #include "Facility.h"
@@ -63,4 +63,69 @@ public:
     void printLocations() const {
         for (int i = 0; i < numNodes; i++) cout << "  " << i << ". " << names[i] << endl;
     }
+
+    
+    void displayMap() const {
+        for (int i = 0; i < numNodes; i++) {
+            cout << names[i] << " -> ";
+            for (EdgeNode* e = adj[i]; e != NULL; e = e->next)
+                cout << names[e->to] << " (" << e->weight << " km)  ";
+            cout << endl;
+        }
+    }
+
+    // Breadth-first search: visits nearest landmarks (fewest roads) first
+    void bfs(int start) const {
+        bool visited[MAX_NODES];
+        int queue[MAX_NODES];                    // simple ARRAY queue
+        int front = 0, rear = 0;
+        for (int i = 0; i < MAX_NODES; i++) visited[i] = false;
+        visited[start] = true;
+        queue[rear++] = start;
+        while (front < rear) {
+            int cur = queue[front++];            // dequeue
+            cout << names[cur] << "  ";
+            for (EdgeNode* e = adj[cur]; e != NULL; e = e->next) {
+                if (!visited[e->to]) { visited[e->to] = true; queue[rear++] = e->to; }  // enqueue
+            }
+        }
+        cout << endl;
+    }
+
+    // Depth-first search (recursive): goes as deep as possible first
+    void dfs(int start) const {
+        bool visited[MAX_NODES];
+        for (int i = 0; i < MAX_NODES; i++) visited[i] = false;
+        dfsHelper(start, visited);
+        cout << endl;
+    }
+    
+    // Dijkstra: shortest road distance from 'src' to every landmark
+    void shortestPaths(int src, double dist[], int parent[]) const {
+        bool done[MAX_NODES];
+        for (int i = 0; i < numNodes; i++) { dist[i] = INF_DIST; parent[i] = -1; done[i] = false; }
+        dist[src] = 0;
+        for (int round = 0; round < numNodes; round++) {
+            int u = -1;
+            for (int i = 0; i < numNodes; i++)                 // pick closest unfinished node
+                if (!done[i] && (u == -1 || dist[i] < dist[u])) u = i;
+            if (u == -1 || dist[u] >= INF_DIST) break;
+            done[u] = true;
+            for (EdgeNode* e = adj[u]; e != NULL; e = e->next) {
+                if (dist[u] + e->weight < dist[e->to]) {
+                    dist[e->to] = dist[u] + e->weight;
+                    parent[e->to] = u;
+                }
+            }
+        }
+    }
+
+    //recurisve : prints the path from the source to destination using the parent array
+    void printPath(const int parent[], int dest) const {
+        if (parent[dest] == -1) { cout << names[dest]; return; }   // base case: the source
+        printPath(parent, parent[dest]);
+        cout << " -> " << names[dest];
+    }
 };
+
+#endif
