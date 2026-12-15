@@ -320,3 +320,116 @@ void dispatcherMenu() {
         else if (c == 5) ambulanceRing.display();
     }
 }
+
+
+//admin
+void adminAdd() {
+    string name = cleanText(readLine("Facility name: "));
+    string type = chooseType(false);
+    string phone = cleanText(readLine("Phone: "));
+    int node = chooseLocation();
+    Facility f(facilities.nextId(), name, type, phone, city.getX(node), city.getY(node), node);
+    if (facilities.add(f)) { saveAll(); writeLog("Admin added: " + name); cout << "Added with ID " << f.id << ".\n"; }
+    else cout << "Array is full!\n";
+}
+
+void adminDelete() {
+    facilities.displayAll(false);
+    int id = readInt("ID to delete: ");
+    Facility removed;
+    if (facilities.removeById(id, removed)) {
+        undoStack.push(removed);                       // remember it for UNDO
+        saveAll();
+        writeLog("Admin deleted: " + removed.name);
+        cout << "Deleted " << removed.name << " (you can undo).\n";
+    } else cout << "No such ID.\n";
+}
+
+void adminUndo() {
+    Facility f;
+    if (undoStack.pop(f)) {
+        facilities.add(f);
+        saveAll();
+        writeLog("Admin restored: " + f.name);
+        cout << "Restored " << f.name << ".\n";
+    } else cout << "Nothing to undo.\n";
+}
+
+void adminToggle() {
+    facilities.displayAll(false);
+    int id = readInt("ID to open/close: ");
+    int idx = facilities.linearSearchById(id);
+    if (idx == -1) { cout << "No such ID.\n"; return; }
+    facilities.get(idx).available = !facilities.get(idx).available;
+    saveAll();
+    cout << facilities.get(idx).name << " is now " << (facilities.get(idx).available ? "Open" : "Closed") << ".\n";
+    writeLog("Admin toggled: " + facilities.get(idx).name);
+}
+
+void adminTreeAndHash() {
+    cout << "  1. Inorder (A-Z)  2. Preorder  3. Postorder  4. Tree height/size  5. Hash table buckets\n";
+    int c = readInt("Choose: ");
+    if (c == 1) bst.inorder();
+    else if (c == 2) bst.preorder();
+    else if (c == 3) bst.postorder();
+    else if (c == 4) cout << "Nodes: " << bst.getCount() << "   Height: " << bst.height() << endl;
+    else if (c == 5) hashTable.displayStats();
+}
+
+void adminRecursionDemo() {
+    int k = readInt("How many facilities will a patrol visit (1-10)? ");
+    if (k < 1 || k > 10) { cout << "Out of range.\n"; return; }
+    cout << k << "! = " << factorial(k) << " possible visiting orders (recursion).\n";
+    double legs[5] = {3.0, 4.0, 10.5, 6.0, 9.0};
+    cout << "Total of a sample 5-leg route: " << routeTotalDistance(legs, 5, 0) << " km (recursive sum).\n";
+}
+
+void adminSortDemo() {
+    FacilityArray copy = facilities;
+    copy.calculateDistances(city.getX(userNode), city.getY(userNode));
+    cout << "\nBubble sort by distance from " << city.getName(userNode) << ":\n";
+    copy.bubbleSortByDistance();
+    copy.displayAll(true);
+    cout << "Comparisons: " << copy.comparisons << endl;
+    copy.insertionSortByName();
+    cout << "\nInsertion sort by name  (comparisons: " << copy.comparisons << ")\n";
+    copy.displayAll(false);
+}
+
+void adminMenu() {
+    if (readLine("Admin password: ") != ADMIN_PASSWORD) { cout << "Wrong password.\n"; return; }
+    while (true) {
+        cout << "\n ADMIN MENU \n1. Add facility\n2. Delete facility\n3. Undo last delete\n"
+             << "4. Show all facilities (A-Z)\n5. Open/Close a facility\n6. View activity log\n"
+             << "7. Tree traversals / hash table\n8. Recursion demo\n9. Sorting demo (bubble/insertion)\n0. Back\n";
+        int c = readInt("Choice: ");
+        if (c == 0) return;
+        else if (c == 1) adminAdd();
+        else if (c == 2) adminDelete();
+        else if (c == 3) adminUndo();
+        else if (c == 4) { FacilityArray copy = facilities; copy.insertionSortByName(); copy.displayAll(false); }
+        else if (c == 5) adminToggle();
+        else if (c == 6) showLog();
+        else if (c == 7) adminTreeAndHash();
+        else if (c == 8) adminRecursionDemo();
+        else if (c == 9) adminSortDemo();
+    }
+}
+
+int main() {
+    buildCityMap();
+    int loaded = loadFacilities(facilities, DATA_FILE);          // file handling
+    if (loaded == 0) { loadSampleData(); saveFacilities(facilities, DATA_FILE); }
+    rebuildIndexes();
+    writeLog("System started");
+
+    cout << "  EMERGENCY SERVICE LOCATION FINDER\n";
+    while (true) {
+        cout << "\n MAIN MENU \n1. Citizen\n2. Dispatcher\n3. Admin\n0. Exit\n";
+        int c = readInt("Choice: ");
+        if (c == 0) { writeLog("System closed"); cout << "Stay safe. Goodbye.\n"; return 0; }
+        else if (c == 1) citizenMenu();
+        else if (c == 2) dispatcherMenu();
+        else if (c == 3) adminMenu();
+    }
+}
