@@ -1,6 +1,5 @@
-// Concepts: Recursion (factorial, recursive binary search, recursive sum)
-// (Merge sort, tree traversals, DFS and path printing are also recursive -
-//  they live in FacilityArray.h, Tree.h and Graph.h) 
+//Recursion (factorial, recursive binary search, recursive sum)
+// (Merge sort, tree traversals, DFS and path printing are also recursive they live in FacilityArray.h, Tree.h and Graph.h) 
 //recursive implementations of factorial, binary search, and route total distance
 #ifndef RECURSION_H
 #define RECURSION_H
@@ -8,8 +7,8 @@
 #include "Facility.h"
 #include "FacilityArray.h"
 
-// n! = n * (n-1)!      base case: 0! = 1! = 1
-// Use: number of different orders in which k facilities can be visited
+//base case: 0! = 1! = 1
+//number of different orders in which k facilities can be visited
 inline long factorial(int n) {
     if (n <= 1) return 1;
     return n * factorial(n - 1);

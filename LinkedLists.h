@@ -1,11 +1,10 @@
-
-// Concepts: Singly, Doubly and Circular Linked Lists, Nodes, Classes
+//Singly, Doubly and Circular Linked Lists, Nodes, Classes
 
 #ifndef LINKEDLISTS_H
 #define LINKEDLISTS_H
 
 #include "Facility.h"
-// Use in project: the citizen's "Saved Emergency Contacts"
+//the citizen's "Saved Emergency Contacts"
 class SNode {
 public:
     Facility data;

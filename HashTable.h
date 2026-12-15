@@ -1,5 +1,5 @@
-// Concepts: Hash Map (separate chaining), Linked Lists inside buckets
-// Use in project: instant lookup of a facility by its exact name
+//Hash Map (separate chaining), Linked Lists inside buckets
+//instant lookup of a facility by its exact name
 #ifndef HASHTABLE_H
 #define HASHTABLE_H
 

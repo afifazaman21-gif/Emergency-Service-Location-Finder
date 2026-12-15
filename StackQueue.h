@@ -3,8 +3,8 @@
 
 #include "Facility.h"
 
-// 1) STACK using an ARRAY  
-// Use in project: citizen's search history (last search is on top)
+//stack using an ARRAY  
+//citizen's search history (last search is on top)
 const int STACK_SIZE = 20;
 
 class ArrayStack {
@@ -38,8 +38,8 @@ public:
     }
 };
 
-// 2) STACK using a LINKED LIST  
-// Use in project: admin "Undo delete" (last deleted facility comes back first)
+//stack using a LINKED LIST  
+//admin "Undo delete" (last deleted facility comes back first)
 class StackNode {
 public:
     Facility data;
@@ -76,8 +76,8 @@ public:
 };
 
 
-// 3) QUEUE using a LINKED LIST  
-// Use in project: dispatcher's pending emergency requests (first come, first served)
+//queue using a LINKED LIST  
+//dispatcher's pending emergency requests (first come, first served)
 class QNode {
 public:
     EmergencyRequest data;
@@ -122,8 +122,8 @@ public:
         }
     }
 };
-//4) QUEUE using an ARRAY (circular)  
-// Use in project: the "Recent Notifications" board (keeps only the last 5)
+//queeue using an ARRAY (circular)  
+//the "Recent Notifications" board (keeps only the last 5)
 const int QUEUE_SIZE = 5;
 
 class ArrayQueue {
