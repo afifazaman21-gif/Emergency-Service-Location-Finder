@@ -85,6 +85,23 @@ private:
             if (!swapped) break;   // already sorted, stop early
         }
     }
+
+        //insertion sort by name
+    void insertionSortByName() {
+        comparisons = 0;
+        for (int i = 1; i < count; i++) {
+            Facility key = data[i];
+            int j = i - 1;
+            while (j >= 0) {
+                comparisons++;
+                if (toLower(data[j].name) > toLower(key.name)) {
+                    data[j + 1] = data[j];
+                    j--;
+                } else break;
+            }
+            data[j + 1] = key;
+        }
+    }
     
     //merge sort by distance  
     void mergeSortByDistance() {
