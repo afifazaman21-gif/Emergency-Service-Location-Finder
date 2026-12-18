@@ -29,7 +29,7 @@ ArrayQueue notifications; // Queue (array): recent notifications
 SinglyLinkedList savedContacts; // Singly list: saved contacts
 DoublyLinkedList browser;// Doubly list: next/previous results
 
-int userNode = 0;                  // where the citizen currently is
+int userNode = 0;         //where the citizen currently is
 int nextRequestId = 1;
 
 //small input helpers

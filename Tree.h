@@ -25,7 +25,7 @@ private:
         return node;                                                 // equal names ignored
     }
 
-    TreeNode* searchHelper(TreeNode* node, const string& key) const {
+    TreeNode* searchHelper(TreeNode* node, const string& key) const { //this function will not change anything inside the tree object
         if (node == NULL) return NULL;
         string cur = toLower(node->data.name);
         if (key == cur) return node;
@@ -33,7 +33,7 @@ private:
         return searchHelper(node->right, key);
     }
 
-    void inorderHelper(TreeNode* node) const {       // Left, Root, Right  -> A to Z
+    void inorderHelper(TreeNode* node) const {       // Left, Root, Right
         if (node == NULL) return;
         inorderHelper(node->left);
         node->data.display(false);

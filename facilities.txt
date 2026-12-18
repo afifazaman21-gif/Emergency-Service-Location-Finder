@@ -1,0 +1,12 @@
+101|GIKI Medical Centre|Hospital|0938-000101|0|0|0|1
+102|Topi Civil Hospital|Hospital|0938-000102|2|1.5|1|1
+103|Swabi DHQ Hospital|Hospital|0938-000103|14|6|3|1
+104|Gadoon Health Unit|Hospital|0938-000104|-6|4|5|1
+105|Topi Police Station|Police|15|2|1.5|1|1
+106|Swabi City Police Station|Police|15|14|6|3|1
+107|Gadoon Police Post|Police|15|-6|4|5|1
+108|Rescue 1122 Topi|Ambulance|1122|2|1.5|1|1
+109|Rescue 1122 Swabi|Ambulance|1122|14|6|3|1
+110|Edhi Ambulance Ghazi|Ambulance|115|5|3|2|1
+111|Fire Station Swabi|Fire|16|14|6|3|1
+112|Tarbela Fire Rescue|Fire|16|8|-5|4|1
